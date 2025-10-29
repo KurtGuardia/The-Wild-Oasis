@@ -56,6 +56,7 @@ const Filter = ({ filterField, options }) => {
               ? 'true'
               : undefined
           }
+          disabled={option.value === currentFilter}
         >
           {option.label}
         </FilterButton>
