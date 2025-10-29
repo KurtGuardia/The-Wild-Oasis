@@ -1,13 +1,13 @@
 import {
   useQuery,
-  userQueryClient,
+  useQueryClient,
 } from '@tanstack/react-query'
 import { getBookings } from '../../services/apiBookings'
 import { useSearchParams } from 'react-router-dom'
 import { PAGE_SIZE } from '../../utils/constants'
 
 export function useBookings() {
-  const queryClient = userQueryClient()
+  const queryClient = useQueryClient()
   const [searchParams] = useSearchParams()
 
   // FILTER
