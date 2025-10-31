@@ -1,4 +1,4 @@
-import supabase from './supabase.js'
+import supabase, { supabaseUrl } from './supabase.js'
 
 export async function signUp({
   fullName,
@@ -53,4 +53,50 @@ export async function logout() {
   const { error } = await supabase.auth.signOut()
   if (error)
     throw new Error('Login error', { cause: error })
+}
+
+export async function updateUser({
+  fullName,
+  password,
+  avatar,
+}) {
+  // 1- Update the password and/or the name
+  let updateData
+
+  if (password) updateData = { password }
+  if (fullName) updateData = { data: { fullName } }
+
+  const { data, error } = await supabase.auth.updateUser(
+    updateData,
+  )
+
+  if (error)
+    throw new Error('Login error', { cause: error })
+
+  if (!avatar) return data
+
+  // 2. Upload the avatar iamge
+  const fileName = `avatar-${data.user.id}-${Math.random()}`
+
+  const { error: storageError } = await supabase.storage
+    .from('avatars')
+    .upload(fileName, avatar)
+
+  if (storageError)
+    throw new Error('Login error', { cause: storageError })
+
+  // 3. Update avatar in the user
+  const { data: updateUser, error: updateUserError } =
+    await supabase.auth.updateUser({
+      data: {
+        avatar: `${supabaseUrl}/storage/v1/object/public/avatars/${fileName}`,
+      },
+    })
+
+  if (updateUserError)
+    throw new Error('Login error', {
+      cause: updateUserError,
+    })
+
+  return updateUser
 }
