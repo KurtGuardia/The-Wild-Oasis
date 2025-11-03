@@ -33,17 +33,17 @@ const Box = styled.div`
   }
 `
 
-const ErrorFallback = ({ error, resetErrorBoundry }) => {
+const ErrorFallback = ({ error, resetErrorBoundary }) => {
   return (
     <>
       <GlobalStyles />
       <StyledErrorFallback>
         <Box>
           <Heading as='h1'>
-            Something went terribly wrong
+            Something went terribly wrong 🧐
           </Heading>
           <p>{error.message}</p>
-          <Button size='large' onClick={resetErrorBoundry}>
+          <Button size='large' onClick={resetErrorBoundary}>
             Try again
           </Button>
         </Box>
